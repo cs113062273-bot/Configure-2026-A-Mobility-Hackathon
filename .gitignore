@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+.venv/
+.DS_Store
+.logs/
+.kafka/
+.pytest_cache/
+*.pyc
+services/condense/generated/
+/SKILL.md
+/aux_champion_SKILL.md
+/demo-video/

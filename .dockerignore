@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.logs
+**/.kafka
+**/dist
+**/.env
+**/.env.*
+SKILL.md
+aux_champion_SKILL.md

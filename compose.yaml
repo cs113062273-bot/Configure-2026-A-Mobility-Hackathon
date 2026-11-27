@@ -1,0 +1,66 @@
+# Optional Linux/Docker reproduction. This host has no Docker; see docs/07 for measured Windows runs.
+services:
+  kafka:
+    image: apache/kafka:4.3.2
+    ports: ["9092:9092"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:19092,EXTERNAL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:19092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes: ["kafka-data:/var/lib/kafka/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:19092 --list >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  topics:
+    build: ./services
+    entrypoint: ["python", "-m", "prahari.topics"]
+    command: ["--create", "--replication", "1", "--partitions", "3"]
+    environment: &kafka-env
+      PRAHARI_BUS: kafka
+      PRAHARI_PREFIX: prahari
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+    depends_on:
+      kafka: {condition: service_healthy}
+  pipeline:
+    build: ./services
+    environment:
+      <<: *kafka-env
+      PRAHARI_ROLE: fleetsim,normalizer,trip-state,fuel-forensics,driver-risk,battery-guardian,health-prognostics,load-watch,fusion-engine,narrator,fleet-pulse,http-in,geofence,split,alert-safety,alert-baseline,merge,data-utility,logger,http-out,mqtt-out
+      HTTP_PORT: 8081
+      HTTP_IN_HOST: 0.0.0.0
+      HTTP_IN_PORT: 8090
+      FUELCARD_HTTP_URL: http://127.0.0.1:8090/fuelcard
+      DISPATCH_HTTP_URL: http://127.0.0.1:8090/dispatch
+      GATEWAY_INGEST_URL: http://gateway:8080/ingest/incidents
+      SIM_SPEED: 20
+      SIM_AUTOPILOT_S: 0
+    depends_on:
+      topics: {condition: service_completed_successfully}
+      gateway: {condition: service_started}
+    restart: on-failure
+  gateway:
+    build: {context: ., dockerfile: gateway.Dockerfile}
+    ports: ["8080:8080"]
+    environment:
+      <<: *kafka-env
+      PRAHARI_PLATFORM: local
+      SCENARIO_HTTP_URL: http://pipeline:8090/scenario
+      FEEDBACK_HTTP_URL: http://pipeline:8090/feedback
+    depends_on:
+      topics: {condition: service_completed_successfully}
+    restart: on-failure
+volumes:
+  kafka-data:
