@@ -1,0 +1,8 @@
+.venv
+.logs
+tests
+**/__pycache__
+.kafka
+.pytest_cache
+.env*
+condense/generated

@@ -1,0 +1,2 @@
+aiohttp==3.14.5
+confluent-kafka==2.16.2

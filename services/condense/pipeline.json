@@ -1,0 +1,118 @@
+{
+  "name": "prahari",
+  "description": "PRAHARI logical pipeline and utility rules. The bundled Condense application runs these rules and maps the logical streams through prahari.layout.",
+  "nodes": {
+    "http-in": {
+      "kind": "connector-in",
+      "condense": "HTTP Input (Webhook mode)",
+      "routes": {
+        "/fuelcard": {"topic": "raw.fuelcard", "key": "vehicle_id", "node": "http-fuelcard"},
+        "/dispatch": {"topic": "raw.dispatch", "key": "vehicle_id", "node": "http-dispatch"},
+        "/feedback": {"topic": "ops.feedback", "key": "incident_id", "node": "http-feedback"},
+        "/scenario": {"topic": "ctl.scenario", "key": "scenario", "node": "http-scenario"}
+      },
+      "note": "The bundled application serves all four routes and tags messages before writing to the shared commands topic."
+    },
+    "geofence": {
+      "kind": "prebuilt",
+      "condense": "Geofence (prebuilt transform)",
+      "input": "norm.telemetry",
+      "output": "geo.telemetry",
+      "zones_from": "data/geo.json#zones",
+      "emit": {"membership_field": "zones", "transition_field": "zone_event"}
+    },
+    "split": {
+      "kind": "utility",
+      "condense": "Split utility",
+      "input": "geo.telemetry",
+      "strategy": "first-match",
+      "profiles": [
+        {"name": "events", "topic": "evt.stream", "rules": {"all": [{"field": "schema", "op": "Equals", "value": "event.v1"}]}},
+        {"name": "bms", "topic": "ev.bms", "rules": {"all": [{"field": "schema", "op": "Equals", "value": "bms.v1"}]}},
+        {"name": "ice", "topic": "ice.telemetry", "rules": {"all": [{"field": "cls", "op": "Equals", "value": "HCV"}]}},
+        {"name": "ev", "topic": "ev.telemetry", "rules": {"any": [{"field": "cls", "op": "Equals", "value": "EV3W"}, {"field": "cls", "op": "Equals", "value": "ELCV"}]}}
+      ]
+    },
+    "alert-safety": {
+      "kind": "utility",
+      "condense": "Alert utility",
+      "input": "evt.stream",
+      "output": "alerts.safety",
+      "group_by": "vehicle_id",
+      "duration_s": 0,
+      "rules": {"any": [
+        {"all": [{"field": "kind", "op": "=", "value": "crash"}, {"field": "detail.g", "op": ">", "value": 4}], "name": "crash"},
+        {"all": [{"field": "kind", "op": "=", "value": "sos"}], "name": "sos"}
+      ]}
+    },
+    "alert-baseline": {
+      "kind": "utility",
+      "condense": "Alert utility (second instance, conventional rules for comparison)",
+      "inputs": ["geo.telemetry", "evt.stream"],
+      "output": "baseline.alerts",
+      "group_by": "vehicle_id",
+      "duration_s": 0,
+      "cooldown_s": 900,
+      "rules": {"any": [
+        {"all": [{"field": "fuel_delta_5m", "op": "<", "value": -20}], "name": "fuel_drop"},
+        {"all": [{"field": "speed_kmh", "op": ">", "value": 80}], "name": "overspeed"},
+        {"all": [{"field": "coolant_c", "op": ">", "value": 105}], "name": "coolant"},
+        {"all": [{"field": "module_temp_max", "op": ">", "value": 60}], "name": "pack_temp"},
+        {"all": [{"field": "kind", "op": "=", "value": "crash"}, {"field": "detail.g", "op": ">", "value": 4}], "name": "crash"},
+        {"all": [{"field": "kind", "op": "=", "value": "main_power_cut"}], "name": "tamper"}
+      ]},
+      "note": "The bundled stage selects the telemetry and event streams by logical stream and applies the shared rule set."
+    },
+    "merge": {
+      "kind": "utility",
+      "condense": "Merge utility",
+      "source_a": {"topic": "sig.refuel", "join_key": "vehicle_id"},
+      "source_b": {"topic": "raw.fuelcard", "join_key": "vehicle_id"},
+      "grace_s": 900,
+      "timeout_strategy": "emit-partial",
+      "key_collision": "suffix",
+      "output": "sig.fuelrecon"
+    },
+    "data-utility": {
+      "kind": "utility",
+      "condense": "Data Utility",
+      "input": "incidents.narrated",
+      "output": "incidents.ui",
+      "operations": [
+        {"op": "remove", "field": "_internal"},
+        {"op": "default", "field": "vetoes", "value": []}
+      ]
+    },
+    "logger": {"kind": "utility", "condense": "Logger utility", "input": "dlq"},
+    "http-out": {
+      "kind": "connector-out",
+      "condense": "HTTP Output",
+      "input": "incidents.ui",
+      "url_env": "GATEWAY_INGEST_URL",
+      "method": "POST",
+      "batch_size": 20,
+      "batch_timeout_ms": 250
+    },
+    "mqtt-out": {
+      "kind": "connector-out",
+      "condense": "MQTT Output",
+      "input": "nudges",
+      "publish_topic": "prahari/{vehicle_id}/nudge",
+      "qos": 1,
+      "note": "Locally the gateway relays nudges to the console's driver view."
+    }
+  },
+  "apps": {
+    "prahari-fleetsim": {"publish_as": "Input Connector", "role": "fleetsim", "outputs": ["raw.telemetry", "raw.bms", "raw.events", "ctl.acks", "sim.clock"], "inputs": ["ctl.scenario"]},
+    "normalizer": {"publish_as": "Transform", "role": "normalizer", "inputs": ["raw.telemetry", "raw.bms", "raw.events"], "outputs": ["norm.telemetry", "dlq"]},
+    "trip-state": {"publish_as": "Transform", "role": "trip-state", "inputs": ["ice.telemetry", "ev.telemetry", "ev.bms", "evt.stream", "raw.dispatch", "risk.scores"], "outputs": ["signals", "state.vehicles"]},
+    "fuel-forensics": {"publish_as": "Transform", "role": "fuel-forensics", "inputs": ["ice.telemetry"], "outputs": ["signals", "sig.refuel"]},
+    "driver-risk": {"publish_as": "Transform", "role": "driver-risk", "inputs": ["ice.telemetry", "ev.telemetry", "evt.stream"], "outputs": ["signals", "risk.scores"]},
+    "battery-guardian": {"publish_as": "Transform", "role": "battery-guardian", "inputs": ["ev.bms"], "outputs": ["signals"]},
+    "health-prognostics": {"publish_as": "Transform", "role": "health-prognostics", "inputs": ["ice.telemetry", "evt.stream"], "outputs": ["signals"]},
+    "load-watch": {"publish_as": "Transform", "role": "load-watch", "inputs": ["ice.telemetry", "evt.stream", "raw.dispatch"], "outputs": ["signals"]},
+    "fusion-engine": {"publish_as": "Transform", "role": "fusion-engine", "inputs": ["signals", "sig.fuelrecon", "alerts.safety", "baseline.alerts", "ops.feedback", "state.vehicles", "raw.dispatch"], "outputs": ["incidents", "incidents.suppressed", "fusion.reliability"]},
+    "narrator": {"publish_as": "Transform", "role": "narrator", "inputs": ["incidents"], "outputs": ["incidents.narrated", "nudges"]},
+    "fleet-pulse": {"publish_as": "Transform", "role": "fleet-pulse", "inputs": ["metrics", "signals", "incidents", "baseline.alerts", "sim.clock"], "outputs": ["pulse"]}
+  }
+}

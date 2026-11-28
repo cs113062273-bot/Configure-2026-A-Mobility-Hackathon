@@ -1,0 +1,3 @@
+-r requirements-dev.txt
+# Development-only, local MQTT broker and independent subscriber. Never a runtime dependency.
+amqtt==0.12.2
