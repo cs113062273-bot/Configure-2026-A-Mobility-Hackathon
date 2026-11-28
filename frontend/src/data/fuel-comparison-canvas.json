@@ -1,0 +1,48 @@
+{
+  "release": "1.0.5",
+  "recorded_on": "2026-11-28",
+  "scope": "Local three-process Canvas rehearsal on Apache Kafka. A local Kafka-to-HTTP relay exercised the optional callback. All vehicles and readings were simulated.",
+  "vehicles": 244,
+  "time_to_both_decisions_s": 136.0,
+  "micro_siphon": {
+    "incident_id": "inc_micr_KA06ED7854_1795884315765",
+    "fuel_audit": {
+      "stops": [
+        {
+          "ended_at": 1795882064200,
+          "loss_l": 11.1,
+          "episode_id": "stop_KA06ED7854_1795881680840"
+        },
+        {
+          "ended_at": 1795882954470,
+          "loss_l": 11.4,
+          "episode_id": "stop_KA06ED7854_1795882573670"
+        },
+        {
+          "ended_at": 1795884315765,
+          "loss_l": 11.5,
+          "episode_id": "stop_KA06ED7854_1795883933520"
+        }
+      ],
+      "total_l": 34.0
+    },
+    "broker_record": {
+      "topic": "prahari-canvas-review_http",
+      "partition": 0,
+      "offset": 0
+    }
+  },
+  "fuel_slosh": {
+    "suppression_id": "sup_fuel_KA52HB1289_1795881680840",
+    "measurements": {
+      "raw_drop_l": 23.5,
+      "filtered_drop_l": 0.3,
+      "rough_road": true
+    },
+    "broker_record": {
+      "topic": "prahari-canvas-review_fleet",
+      "partition": 1,
+      "offset": 6742
+    }
+  }
+}
