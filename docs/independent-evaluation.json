@@ -1,0 +1,635 @@
+{
+  "method": "separately authored analytic RAW traces; no Fleet/Scenario/bench imports; 50 min per case",
+  "field_validated": false,
+  "seeds": [
+    113,
+    509,
+    919
+  ],
+  "passed": 51,
+  "total": 51,
+  "wall_s": 14.3,
+  "rows": [
+    {
+      "case": "stationary-drain",
+      "seed": 113,
+      "expected": "FUEL_THEFT",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "FUEL_THEFT"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "repeated-small-drains",
+      "seed": 113,
+      "expected": "MICRO_SIPHON",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "MICRO_SIPHON"
+      ],
+      "unexpected": [],
+      "suppressions": 3,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "invoice-mismatch",
+      "seed": 113,
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "off-route-unloading",
+      "seed": 113,
+      "expected": "CARGO_TAMPER",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "CARGO_TAMPER"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "night-driver",
+      "seed": 113,
+      "expected": "DRIVER_FATIGUE",
+      "ok": true,
+      "frames": 174,
+      "detected": [
+        "DRIVER_FATIGUE"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "impact-sos",
+      "seed": 113,
+      "expected": "CRASH",
+      "ok": true,
+      "frames": 153,
+      "detected": [
+        "CRASH"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "local-cell-heating",
+      "seed": 113,
+      "expected": "EV_THERMAL_PRECURSOR",
+      "ok": true,
+      "frames": 3301,
+      "detected": [
+        "EV_THERMAL_PRECURSOR"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "cooling-failure",
+      "seed": 113,
+      "expected": "BREAKDOWN_RISK",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "BREAKDOWN_RISK"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "heavy-departure",
+      "seed": 113,
+      "expected": "OVERLOAD",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "OVERLOAD"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "oscillating-sensor",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 5,
+      "baseline_alerts": 4
+    },
+    {
+      "case": "matched-invoice",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 1,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "common-pack-heating",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 3301,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "normal-warmup",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "planned-unloading",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "normal-driving",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "load-step-warmup",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "phantom-invoice",
+      "seed": 113,
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "stationary-drain",
+      "seed": 509,
+      "expected": "FUEL_THEFT",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "FUEL_THEFT"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "repeated-small-drains",
+      "seed": 509,
+      "expected": "MICRO_SIPHON",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "MICRO_SIPHON"
+      ],
+      "unexpected": [],
+      "suppressions": 3,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "invoice-mismatch",
+      "seed": 509,
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "off-route-unloading",
+      "seed": 509,
+      "expected": "CARGO_TAMPER",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "CARGO_TAMPER"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "night-driver",
+      "seed": 509,
+      "expected": "DRIVER_FATIGUE",
+      "ok": true,
+      "frames": 174,
+      "detected": [
+        "DRIVER_FATIGUE"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "impact-sos",
+      "seed": 509,
+      "expected": "CRASH",
+      "ok": true,
+      "frames": 153,
+      "detected": [
+        "CRASH"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "local-cell-heating",
+      "seed": 509,
+      "expected": "EV_THERMAL_PRECURSOR",
+      "ok": true,
+      "frames": 3301,
+      "detected": [
+        "EV_THERMAL_PRECURSOR"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "cooling-failure",
+      "seed": 509,
+      "expected": "BREAKDOWN_RISK",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "BREAKDOWN_RISK"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "heavy-departure",
+      "seed": 509,
+      "expected": "OVERLOAD",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "OVERLOAD"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "oscillating-sensor",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 5,
+      "baseline_alerts": 4
+    },
+    {
+      "case": "matched-invoice",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 1,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "common-pack-heating",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 3301,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "normal-warmup",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "planned-unloading",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "normal-driving",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "load-step-warmup",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "phantom-invoice",
+      "seed": 509,
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "stationary-drain",
+      "seed": 919,
+      "expected": "FUEL_THEFT",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "FUEL_THEFT"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "repeated-small-drains",
+      "seed": 919,
+      "expected": "MICRO_SIPHON",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "MICRO_SIPHON"
+      ],
+      "unexpected": [],
+      "suppressions": 3,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "invoice-mismatch",
+      "seed": 919,
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "off-route-unloading",
+      "seed": 919,
+      "expected": "CARGO_TAMPER",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "CARGO_TAMPER"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "night-driver",
+      "seed": 919,
+      "expected": "DRIVER_FATIGUE",
+      "ok": true,
+      "frames": 174,
+      "detected": [
+        "DRIVER_FATIGUE"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "impact-sos",
+      "seed": 919,
+      "expected": "CRASH",
+      "ok": true,
+      "frames": 153,
+      "detected": [
+        "CRASH"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "local-cell-heating",
+      "seed": 919,
+      "expected": "EV_THERMAL_PRECURSOR",
+      "ok": true,
+      "frames": 3301,
+      "detected": [
+        "EV_THERMAL_PRECURSOR"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "cooling-failure",
+      "seed": 919,
+      "expected": "BREAKDOWN_RISK",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "BREAKDOWN_RISK"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 1
+    },
+    {
+      "case": "heavy-departure",
+      "seed": 919,
+      "expected": "OVERLOAD",
+      "ok": true,
+      "frames": 151,
+      "detected": [
+        "OVERLOAD"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "oscillating-sensor",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 5,
+      "baseline_alerts": 4
+    },
+    {
+      "case": "matched-invoice",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 1,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "common-pack-heating",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 3301,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "normal-warmup",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "planned-unloading",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "normal-driving",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 151,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "load-step-warmup",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "phantom-invoice",
+      "seed": 919,
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "frames": 152,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    }
+  ]
+}

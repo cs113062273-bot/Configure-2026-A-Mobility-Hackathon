@@ -1,0 +1,15 @@
+{
+  "broker": "aMQTT 0.12.2 on loopback",
+  "protocol": "MQTT 3.1.1",
+  "qos": 1,
+  "native_condense": false,
+  "passed": 5,
+  "total": 5,
+  "checks": {
+    "three_languages_received_intact": true,
+    "publisher_waits_for_qos1_puback": true,
+    "internal_lineage_not_sent_to_driver": true,
+    "publisher_reconnects": true,
+    "outage_fails_without_acknowledging_input": true
+  }
+}

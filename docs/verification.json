@@ -1,0 +1,48 @@
+{
+  "scope": "Local synthetic evaluation and real single-node Apache Kafka; not official Condense or field validation",
+  "artifacts": {
+    "evaluation-strict": "docs/evaluation-strict.json",
+    "independent-evaluation": "docs/independent-evaluation.json",
+    "kafka-live": "docs/kafka-live.json",
+    "kafka-integration": "docs/kafka-integration.json",
+    "kafka-checkpoints": "docs/kafka-checkpoints.json",
+    "kafka-recovery": "docs/kafka-recovery.json",
+    "kafka-broker-recovery": "docs/kafka-broker-recovery.json",
+    "mqtt-integration": "docs/mqtt-integration.json",
+    "deployment-preflight": "docs/deployment-preflight.json",
+    "fuel-investigation-kafka": "docs/fuel-investigation-kafka.json"
+  },
+  "condense_status": {
+    "observed_live_release": "1.0.1",
+    "observed_simulated_vehicles": 244,
+    "candidate_release": "1.0.3"
+  },
+  "remaining_external_gates": [
+    "Publish candidate 1.0.3 and confirm the release at the official ingress",
+    "Confirm judge access to the official Workspace and the mandatory demo video"
+  ],
+  "verification": {
+    "strict_development": "30/30 incidents, 6/6 benign, zero false alarms in 1830 vehicle-hours",
+    "independent_raw": "51/51; same-team separate generator",
+    "full_kafka_scenarios": "12/12",
+    "transport": "12/12",
+    "full_restart": "8/8, 14.44 seconds to fresh data from 244 vehicles",
+    "broker_restart": "4/4, 13.49 seconds producer retry",
+    "mqtt_qos1": "5/5, local broker/subscriber",
+    "regressions": "23 unique tests passed in full21 + new2 + targeted follow-ups",
+    "frontend": "final build and lint passed; zero warnings",
+    "release_1_0_3": "Both fuel cases completed in a desktop browser with local Kafka. Per-stop replay and operator feedback verified. Four independent fuel traces passed across three seeds."
+  },
+  "pre_topic_cap_layouts": {
+    "full": 25,
+    "compact": 18,
+    "native_nodes_retained": 14,
+    "topics": 32
+  },
+  "current_layout": {
+    "condense_applications": 1,
+    "physical_topics": 10,
+    "logical_streams": 32,
+    "replicas": 1
+  }
+}

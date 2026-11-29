@@ -1,0 +1,15 @@
+{
+  "passed": 4,
+  "total": 4,
+  "checks": {
+    "acked_pre_crash_records_persisted": true,
+    "outage_buffered_records_acknowledged_after_restart": true,
+    "no_duplicate_or_lost_records": true,
+    "producer_reported_no_terminal_delivery_error": true
+  },
+  "retry_after_restart_s": 13.49,
+  "records": 200,
+  "replication": 1,
+  "condense": false,
+  "scope": "local Apache Kafka single broker; no multi-broker quorum claim"
+}

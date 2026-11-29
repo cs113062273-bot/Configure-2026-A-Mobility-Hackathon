@@ -1,0 +1,182 @@
+{
+  "ok": true,
+  "online": true,
+  "managed": false,
+  "checked_at_ms": 1795190812498,
+  "config": {
+    "prefix": "prahari-acceptance",
+    "bus": "kafka",
+    "broker": null,
+    "kafka_bootstrap": "127.0.0.1:9092",
+    "kafka_security": null,
+    "kafka_sasl_mechanism": null,
+    "kafka_sasl_user_set": false,
+    "role": "deploy",
+    "input_topics": [],
+    "output_topics": [],
+    "sim_speed": 20.0
+  },
+  "topics": [
+    {
+      "topic": "prahari-acceptance.raw.telemetry",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.raw.bms",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.raw.events",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.raw.fuelcard",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.raw.dispatch",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.ctl.scenario",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.ctl.acks",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.sim.clock",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.norm.telemetry",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.dlq",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.geo.telemetry",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.ice.telemetry",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.ev.telemetry",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.ev.bms",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.evt.stream",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.alerts.safety",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.baseline.alerts",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.sig.refuel",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.sig.fuelrecon",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.risk.scores",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.signals",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.state.vehicles",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.incidents",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.incidents.suppressed",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.fusion.reliability",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.state.runtime",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.incidents.narrated",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.incidents.ui",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.nudges",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.ops.feedback",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.metrics",
+      "partitions": 1,
+      "leaders_ready": true
+    },
+    {
+      "topic": "prahari-acceptance.pulse",
+      "partitions": 1,
+      "leaders_ready": true
+    }
+  ],
+  "failures": []
+}

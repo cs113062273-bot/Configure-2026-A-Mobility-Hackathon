@@ -1,0 +1,25 @@
+{
+  "broker": "127.0.0.1:9092",
+  "namespace": "prahari-it-650387100",
+  "managed_condense": false,
+  "passed": 12,
+  "total": 12,
+  "checks": {
+    "all_2000_future_event_time_records_delivered": true,
+    "keyed_replay_uses_actual_partition": true,
+    "per_key_order": true,
+    "unordered_event_time_replay_does_not_stop_early": true,
+    "unprocessed_offsets_not_committed": true,
+    "checkpoint_acknowledged": true,
+    "state_and_partition_positions_restored": true,
+    "dedup_survives_restart": true,
+    "poison_and_late_routed_to_dlq": true,
+    "no_valid_output_lost_on_restart": true,
+    "exact_valid_normalized_count_after_restart": true,
+    "no_stage_errors": true
+  },
+  "performance": {
+    "producer_acked_records_per_s": 17500,
+    "normalizer_acked_records_per_s": 11866
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "method": "separately authored analytic RAW traces; no Fleet/Scenario/bench imports; 50 min per case",
+  "field_validated": false,
+  "seeds": [
+    113,
+    509,
+    919
+  ],
+  "passed": 3,
+  "total": 3,
+  "wall_s": 0.19,
+  "rows": [
+    {
+      "case": "load-step-warmup",
+      "seed": 113,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "load-step-warmup",
+      "seed": 509,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    },
+    {
+      "case": "load-step-warmup",
+      "seed": 919,
+      "expected": null,
+      "ok": true,
+      "frames": 152,
+      "detected": [],
+      "unexpected": [],
+      "suppressions": 0,
+      "baseline_alerts": 0
+    }
+  ]
+}

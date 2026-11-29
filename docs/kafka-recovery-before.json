@@ -1,0 +1,18 @@
+{
+  "passed": 7,
+  "total": 7,
+  "checks": {
+    "duplicate_feedback_does_not_train_twice": true,
+    "all_244_twins_return_and_sim_clock_continues": true,
+    "incident_board_survives_full_restart": true,
+    "dismissal_survives_full_restart": true,
+    "reliability_survives_full_restart": true,
+    "replay_crosses_restart_gap": true,
+    "no_stage_errors_after_restart": true
+  },
+  "restart_recovery_s": 45.34,
+  "replay_points": 46,
+  "bus": "kafka",
+  "prefix": "prahari-acceptance",
+  "condense": false
+}

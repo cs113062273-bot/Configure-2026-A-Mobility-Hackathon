@@ -1,0 +1,418 @@
+{
+  "transport": {
+    "mode": "live",
+    "prefix": "prahari-acceptance",
+    "bus": "kafka",
+    "platform": "local"
+  },
+  "wall_s": 212.3,
+  "acks": 12,
+  "passed": 12,
+  "total": 12,
+  "rows": [
+    {
+      "scenario": "siphon-dhaba",
+      "vehicle_id": "KA04HH9102",
+      "expected": "FUEL_THEFT",
+      "ok": true,
+      "detected": [
+        "FUEL_THEFT"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 315.82
+    },
+    {
+      "scenario": "gps-tamper",
+      "vehicle_id": "KA02YM9212",
+      "expected": "FUEL_THEFT",
+      "ok": true,
+      "detected": [
+        "FUEL_THEFT"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 338.435
+    },
+    {
+      "scenario": "micro-siphon",
+      "vehicle_id": "KA04SW7448",
+      "expected": "MICRO_SIPHON",
+      "ok": true,
+      "detected": [
+        "MICRO_SIPHON"
+      ],
+      "suppressions": 3,
+      "detect_sim_s": 2203.297
+    },
+    {
+      "scenario": "short-fill",
+      "vehicle_id": "KA06BU5124",
+      "expected": "SHORT_FILL",
+      "ok": true,
+      "detected": [
+        "SHORT_FILL"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 513.87
+    },
+    {
+      "scenario": "cargo-tamper",
+      "vehicle_id": "KA01XH8709",
+      "expected": "CARGO_TAMPER",
+      "ok": true,
+      "detected": [
+        "CARGO_TAMPER"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 887.165
+    },
+    {
+      "scenario": "fatigue",
+      "vehicle_id": "KA07UC4187",
+      "expected": "DRIVER_FATIGUE",
+      "ok": true,
+      "detected": [
+        "DRIVER_FATIGUE"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 1344.37
+    },
+    {
+      "scenario": "crash",
+      "vehicle_id": "KA05YZ2138",
+      "expected": "CRASH",
+      "ok": true,
+      "detected": [
+        "CRASH"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 0.0
+    },
+    {
+      "scenario": "thermal-precursor",
+      "vehicle_id": "KA01HU3973",
+      "expected": "EV_THERMAL_PRECURSOR",
+      "ok": true,
+      "detected": [
+        "EV_THERMAL_PRECURSOR"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 227.035
+    },
+    {
+      "scenario": "overheat-forecast",
+      "vehicle_id": "KA04YS7609",
+      "expected": "BREAKDOWN_RISK",
+      "ok": true,
+      "detected": [
+        "BREAKDOWN_RISK"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 1017.975
+    },
+    {
+      "scenario": "overload",
+      "vehicle_id": "KA52TK9290",
+      "expected": "OVERLOAD",
+      "ok": true,
+      "detected": [
+        "OVERLOAD"
+      ],
+      "suppressions": 0,
+      "detect_sim_s": 227.035
+    },
+    {
+      "scenario": "slosh-rough-road",
+      "vehicle_id": "KA52HB1289",
+      "expected": null,
+      "ok": true,
+      "detected": [],
+      "suppressions": 2,
+      "detect_sim_s": null
+    },
+    {
+      "scenario": "legit-refuel",
+      "vehicle_id": "KA52AG4495",
+      "expected": null,
+      "ok": true,
+      "detected": [],
+      "suppressions": 1,
+      "detect_sim_s": null
+    }
+  ],
+  "replay_points": 21,
+  "vehicles": 244,
+  "raw_events_per_s": {
+    "p50": 331,
+    "p99": 441
+  },
+  "incident_revision_latency_ms": {
+    "n": 10,
+    "p50": 454,
+    "p99": 91861
+  },
+  "stage_errors": {},
+  "latest_pulse": {
+    "schema": "pulse.v1",
+    "ts": 1795192432805,
+    "wall": 1795188143145,
+    "stages": [
+      {
+        "id": "split",
+        "msgs_per_s": 273,
+        "p50_ms": 0.01,
+        "p99_ms": 0.06,
+        "lag": 91,
+        "errors": 0
+      },
+      {
+        "id": "data-utility",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 31,
+        "errors": 0
+      },
+      {
+        "id": "narrator",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 31,
+        "errors": 0
+      },
+      {
+        "id": "normalizer",
+        "msgs_per_s": 331,
+        "p50_ms": 0.02,
+        "p99_ms": 0.2,
+        "lag": 123,
+        "errors": 0
+      },
+      {
+        "id": "geofence",
+        "msgs_per_s": 331,
+        "p50_ms": 0.07,
+        "p99_ms": 0.44,
+        "lag": 137,
+        "errors": 0
+      },
+      {
+        "id": "fleet-pulse",
+        "msgs_per_s": 363,
+        "p50_ms": 0.0,
+        "p99_ms": 0.03,
+        "lag": 55,
+        "errors": 0
+      },
+      {
+        "id": "battery-guardian",
+        "msgs_per_s": 84,
+        "p50_ms": 0.21,
+        "p99_ms": 1.18,
+        "lag": 93,
+        "errors": 0
+      },
+      {
+        "id": "driver-risk",
+        "msgs_per_s": 247,
+        "p50_ms": 0.09,
+        "p99_ms": 0.22,
+        "lag": 97,
+        "errors": 0
+      },
+      {
+        "id": "health-prognostics",
+        "msgs_per_s": 163,
+        "p50_ms": 0.04,
+        "p99_ms": 0.12,
+        "lag": 142,
+        "errors": 0
+      },
+      {
+        "id": "fuel-forensics",
+        "msgs_per_s": 160,
+        "p50_ms": 0.02,
+        "p99_ms": 0.03,
+        "lag": 56,
+        "errors": 0
+      },
+      {
+        "id": "load-watch",
+        "msgs_per_s": 166,
+        "p50_ms": 0.01,
+        "p99_ms": 0.3,
+        "lag": 143,
+        "errors": 0
+      },
+      {
+        "id": "trip-state",
+        "msgs_per_s": 335,
+        "p50_ms": 0.16,
+        "p99_ms": 0.57,
+        "lag": 115,
+        "errors": 0
+      },
+      {
+        "id": "fusion-engine",
+        "msgs_per_s": 338,
+        "p50_ms": 0.01,
+        "p99_ms": 0.12,
+        "lag": 54,
+        "errors": 0
+      },
+      {
+        "id": "mqtt-out",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 45,
+        "errors": 0
+      },
+      {
+        "id": "http-fuelcard",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 0,
+        "errors": 0
+      },
+      {
+        "id": "http-dispatch",
+        "msgs_per_s": 2,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 0,
+        "errors": 0
+      },
+      {
+        "id": "http-feedback",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 0,
+        "errors": 0
+      },
+      {
+        "id": "http-scenario",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 0,
+        "errors": 0
+      },
+      {
+        "id": "logger",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 29,
+        "errors": 0
+      },
+      {
+        "id": "http-out",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 46,
+        "errors": 0
+      },
+      {
+        "id": "fleetsim",
+        "msgs_per_s": 332,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 30,
+        "errors": 0
+      },
+      {
+        "id": "merge",
+        "msgs_per_s": 0,
+        "p50_ms": 0.0,
+        "p99_ms": 0.0,
+        "lag": 38,
+        "errors": 0
+      },
+      {
+        "id": "alert",
+        "msgs_per_s": 336,
+        "p50_ms": 0.03,
+        "p99_ms": 0.08,
+        "lag": 47,
+        "errors": 0
+      }
+    ],
+    "funnel": {
+      "raw": 68697,
+      "signals": 1075,
+      "incidents": 10,
+      "baseline_alerts": 15
+    },
+    "active_vehicles": 244,
+    "inr_at_risk": 1337535,
+    "open_by_severity": {
+      "critical": 2,
+      "high": 4,
+      "medium": 2,
+      "low": 0
+    },
+    "e2e_ms": {
+      "p50": 440,
+      "p99": 491
+    },
+    "sim_clock": {
+      "ts": 1795192432805,
+      "wall": 1795188142209,
+      "speed": 20.0
+    },
+    "vs_baseline": {
+      "prahari_incidents": 10,
+      "baseline_also_fired": 4,
+      "baseline_missed": 6,
+      "baseline_alerts": 15,
+      "baseline_noise": 3,
+      "false_alarms_suppressed": 3,
+      "suppressed": 20,
+      "median_lead_s": 1468
+    },
+    "signals_by_type": {
+      "trip.no_motion": 336,
+      "health.overheat_forecast": 209,
+      "trip.unscheduled_stop": 155,
+      "driver.speed_variance": 124,
+      "trip.stop_closed": 73,
+      "trip.ignition_off_dwell": 40,
+      "driver.harsh_density": 32,
+      "fuel.drop_unexplained": 21,
+      "fuel.drop_candidate": 15,
+      "fuel.slosh_likely": 15,
+      "ev.temp_abs": 13,
+      "ev.voltage_spread": 10,
+      "ev.thermal_rate": 9,
+      "driver.fatigue_clock": 4,
+      "fuel.refuel": 4,
+      "load.drop_unscheduled": 3,
+      "zone.hotspot": 2,
+      "health.dtc": 2,
+      "gps.jump": 2,
+      "device.tamper": 1,
+      "load.overload": 1,
+      "trip.route_deviation": 1,
+      "event.door": 1,
+      "driver.overspeed": 1
+    },
+    "_ln": [
+      [
+        "fleet-pulse",
+        1795188143145
+      ]
+    ]
+  },
+  "incident_count": 10,
+  "first_incident_latency_ms": {
+    "n": 10,
+    "p50": 440,
+    "p99": 491,
+    "source": "gateway samples of revision 1 only"
+  },
+  "revision_latency_note": "Historical revision values include waiting for later baseline/timer events on older evidence lineage. Fixed by stamping the actual baseline/feedback/timer trigger; first-open samples are unaffected."
+}

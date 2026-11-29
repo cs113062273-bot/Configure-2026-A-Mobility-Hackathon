@@ -1,0 +1,82 @@
+{
+  "roles": [
+    {
+      "role": "fleetsim",
+      "chunks": 1,
+      "encoded_bytes": 165412,
+      "partitions": 1,
+      "restored": true
+    },
+    {
+      "role": "normalizer",
+      "chunks": 2,
+      "encoded_bytes": 575820,
+      "partitions": 3,
+      "restored": true
+    },
+    {
+      "role": "trip-state",
+      "chunks": 1,
+      "encoded_bytes": 453368,
+      "partitions": 6,
+      "restored": true
+    },
+    {
+      "role": "fuel-forensics",
+      "chunks": 1,
+      "encoded_bytes": 94804,
+      "partitions": 1,
+      "restored": true
+    },
+    {
+      "role": "driver-risk",
+      "chunks": 1,
+      "encoded_bytes": 49388,
+      "partitions": 3,
+      "restored": true
+    },
+    {
+      "role": "battery-guardian",
+      "chunks": 1,
+      "encoded_bytes": 90316,
+      "partitions": 1,
+      "restored": true
+    },
+    {
+      "role": "health-prognostics",
+      "chunks": 1,
+      "encoded_bytes": 70048,
+      "partitions": 2,
+      "restored": true
+    },
+    {
+      "role": "load-watch",
+      "chunks": 1,
+      "encoded_bytes": 364776,
+      "partitions": 3,
+      "restored": true
+    },
+    {
+      "role": "fusion-engine",
+      "chunks": 6,
+      "encoded_bytes": 2636044,
+      "partitions": 6,
+      "restored": true
+    },
+    {
+      "role": "narrator",
+      "chunks": 1,
+      "encoded_bytes": 224,
+      "partitions": 1,
+      "restored": true
+    },
+    {
+      "role": "fleet-pulse",
+      "chunks": 1,
+      "encoded_bytes": 6800,
+      "partitions": 7,
+      "restored": true
+    }
+  ],
+  "all_restored": true
+}
